@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Dịch Tiếng Anh - Quê Hương Tôi</title>
+    <style>
+        :root {
+            --primary-color: #2b6cb0;
+            --success-color: #2f855a;
+            --error-color: #c53030;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .original-text {
+            background-color: #ebf8ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+
+        .original-text h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .sentence-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .vi-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        .hints {
+            background-color: #f7fafc;
+            border: 1px dashed #cbd5e0;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .hints strong {
+            color: #4a5568;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #2c5282;
+        }
+
+        .result {
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        .result.correct {
+            display: block;
+            background-color: #c6f6d5;
+            color: var(--success-color);
+            border: 1px solid #9ae6b4;
+        }
+
+        .result.incorrect {
+            display: block;
+            background-color: #fed7d7;
+            color: var(--error-color);
+            border: 1px solid #feb2b2;
+        }
+
+        .feedback-details {
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Luyện Dịch Tiếng Anh Theo Từng Câu</h1>
+
+    <div class="original-text">
+        <h3>Đoạn văn gốc (Tiếng Anh):</h3>
+        <p><i>"My hometown is a small and peaceful city located in the countryside. It is widely known for beautiful green rice fields, clean streets, and extremely friendly people. The weather is nice and pleasant most of the year, and there are many quiet parks where families like to gather and relax at weekends. My hometown is also highly famous for its traditional festivals and delicious local food that tourists love to try. Life there is simple, peaceful, and the residents are always very kind and supportive of each other."</i></p>
+    </div>
+
+    <div id="exercise-container"></div>
+</div>
+
+<script>
+    // Dữ liệu các câu, gợi ý và đáp án
+    const data = [
+        {
+            vi: "Quê hương tôi là một thành phố nhỏ và yên bình nằm ở vùng nông thôn.",
+            en: "My hometown is a small and peaceful city located in the countryside.",
+            vocab: "hometown (quê hương), peaceful (yên bình), located in (nằm ở/tọa lạc tại), countryside (nông thôn).",
+            grammar: "Sử dụng mệnh đề quan hệ rút gọn bị động 'located in' (rút gọn từ 'which is located in')."
+        },
+        {
+            vi: "Nơi đây được biết đến rộng rãi với những cánh đồng lúa xanh đẹp, những con đường sạch sẽ và những con người cực kỳ thân thiện.",
+            en: "It is widely known for beautiful green rice fields, clean streets, and extremely friendly people.",
+            vocab: "widely known for (nổi tiếng rộng rãi vì), rice field (cánh đồng lúa), extremely (cực kỳ), friendly (thân thiện).",
+            grammar: "Cấu trúc bị động 'It is widely known for...' và cách liệt kê danh từ song hành (A, B, and C)."
+        },
+        {
+            vi: "Thời tiết đẹp và dễ chịu hầu như quanh năm, và có nhiều công viên yên tĩnh nơi các gia đình thích tụ tập và thư giãn vào cuối tuần.",
+            en: "The weather is nice and pleasant most of the year, and there are many quiet parks where families like to gather and relax at weekends.",
+            vocab: "pleasant (dễ chịu), most of the year (hầu hết các thời điểm trong năm), quiet (yên tĩnh), gather (tụ tập/quây quần), relax (thư giãn).",
+            grammar: "Sử dụng trạng từ quan hệ 'where' để thay thế cho nơi chốn (parks) và cấu trúc 'there are' (có)."
+        },
+        {
+            vi: "Quê hương tôi cũng rất nổi tiếng với các lễ hội truyền thống và món ăn địa phương ngon miệng mà du khách rất thích thử.",
+            en: "My hometown is also highly famous for its traditional festivals and delicious local food that tourists love to try.",
+            vocab: "highly famous for (rất nổi tiếng về), traditional festival (lễ hội truyền thống), delicious (ngon miệng), local food (món ăn địa phương).",
+            grammar: "Sử dụng đại từ quan hệ 'that' làm tân ngữ cho mệnh đề bổ nghĩa cho 'food', trạng từ 'highly' bổ nghĩa cho tính từ 'famous'."
+        },
+        {
+            vi: "Cuộc sống ở đó thật giản dị, thanh bình, và người dân nơi đây luôn rất tử tế và giúp đỡ lẫn nhau.",
+            en: "Life there is simple, peaceful, and the residents are always very kind and supportive of each other.",
+            vocab: "resident (người dân), supportive of (hay giúp đỡ/hỗ trợ), each other (lẫn nhau).",
+            grammar: "Cấu trúc tính từ 'be supportive of' tương đương với động từ 'support'. Từ 'each other' dùng cho hai hoặc một nhóm đối tượng tương tác qua lại."
+        }
+    ];
+
+    const container = document.getElementById('exercise-container');
+
+    // Hàm chuẩn hóa chuỗi để so sánh (xóa dấu câu dư thừa, khoảng trắng, viết hoa)
+    function cleanText(text) {
+        return text.trim().toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").replace(/\s{2,}/g," ");
+    }
+
+    // Tạo giao diện cho từng câu
+    data.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'sentence-card';
+        card.innerHTML = `
+            <div class="vi-text">Câu ${index + 1}: ${item.vi}</div>
+            <div class="hints">
+                <div><strong>Từ vựng gợi ý:</strong> ${item.vocab}</div>
+                <div style="margin-top: 5px;"><strong>Mẹo ngữ pháp:</strong> ${item.grammar}</div>
+            </div>
+            <div class="input-group">
+                <textarea id="input-${index}" rows="2" placeholder="Nhập câu trả lời bằng tiếng Anh của bạn tại đây..."></textarea>
+            </div>
+            <button onclick="checkSentence(${index})">Kiểm tra câu ${index + 1}</button>
+            <div id="result-${index}" class="result"></div>
+        `;
+        container.appendChild(card);
+    });
+
+    // Hàm chấm điểm từng câu
+    window.checkSentence = function(index) {
+        const studentInput = document.getElementById(`input-${index}`).value;
+        const resultDiv = document.getElementById(`result-${index}`);
+        const exactAnswer = data[index].en;
+
+        if (!studentInput.trim()) {
+            resultDiv.className = "result incorrect";
+            resultDiv.innerHTML = "Vui lòng nhập câu trả lời trước khi kiểm tra!";
+            return;
+        }
+
+        const cleanInput = cleanText(studentInput);
+        const cleanCorrect = cleanText(exactAnswer);
+
+        if (cleanInput === cleanCorrect) {
+            resultDiv.className = "result correct";
+            resultDiv.innerHTML = `<strong>Chính xác!</strong><br>Đáp án của bạn hoàn toàn trùng khớp với câu gốc.`;
+        } else {
+            resultDiv.className = "result incorrect";
+            resultDiv.innerHTML = `
+                <strong>Chưa chính xác hoàn toàn!</strong> Thử rà soát lại xem sao nhé.<br>
+                <div class="feedback-details">
+                    <strong>Gợi ý đáp án gốc:</strong> <br><span style="color: #2d3748; font-style: italic;">"${exactAnswer}"</span>
+                </div>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
